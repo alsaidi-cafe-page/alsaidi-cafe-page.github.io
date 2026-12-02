@@ -1,0 +1,25 @@
+name: fetch-image
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/fetch.yml'
+permissions:
+  contents: write
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download image
+        run: |
+          curl -fsSL -o cafe.jpg https://1-cafe.tiiny.site/cafe.jpg
+          ls -l cafe.jpg
+          sha256sum cafe.jpg
+      - name: Commit image
+        run: |
+          git config user.name "github-actions"
+          git config user.email "actions@users.noreply.github.com"
+          git add cafe.jpg
+          git commit -m "Add cafe.jpg" || echo "nothing to commit"
+          git push
